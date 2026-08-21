@@ -1,39 +1,31 @@
 // electron.js
 const { app, BrowserWindow } = require('electron');
+const {ipcMain} = require('electron');
 const path = require('path');
-const isDev = require('electron-is-dev');
-
-let mainWindow;
 
 function createWindow() {
-    mainWindow = new BrowserWindow({
+    let mainWindow = new BrowserWindow({
         width: 400,
-        height: 430,
+        height: 400,
+        frame: false,
         webPreferences: {
-        nodeIntegration: true,
-        },
+            preload: path.join(__dirname, "preload.js"),
+            contextIsolation: true,
+            nodeIntegration: false, //disables Node.js in the renderer
+        }
     });
 
-    const startURL = isDev
-        ? `file://${path.join(__dirname, '../build/index.html')}`
-        : 'http://localhost:3000';
+    const startURL = `file://${path.join(__dirname, '../build/index.html')}`;
 
     mainWindow.loadURL(startURL);
 
     mainWindow.on('closed', () => (mainWindow = null));
+
+    // listen for close app event
+    ipcMain.on('close-app', () => {
+        app.quit();
+    })
 }
 
 app.on('ready', createWindow);
-
-app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') {
-        app.quit();
-    }
-});
-
-app.on('activate', () => {
-    if (mainWindow === null) {
-        createWindow();
-    }
-});
 
