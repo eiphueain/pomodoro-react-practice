@@ -1,5 +1,6 @@
-*.exe
-/pomodoro-react/dist/win-unpacked
-/pomodoro-react/dist
-/pomdoro-react/node_modules
+.vscode/settings.json
+pomodoro-react/node_modules/.bin
+pomodoro-react/node_modules/.cache
+pomodoro-react/node_modules/.cache/tsconfig.tsbuildinfo
+pomodoro-react/node_modules
 
