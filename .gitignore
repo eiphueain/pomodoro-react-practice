@@ -1,0 +1,5 @@
+*.exe
+/pomodoro-react/dist/win-unpacked
+/pomodoro-react/dist
+/pomdoro-react/node_modules
+
